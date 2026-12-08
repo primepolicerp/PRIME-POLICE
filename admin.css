@@ -8,3 +8,23 @@ body{background:#141518!important;color:var(--text);font-family:'Segoe UI',Arial
 #personnelFeedback{margin-bottom:16px;white-space:pre-wrap}#personnelFeedback.admin-error{background:#38252a!important;border-color:#87515c!important;color:#ffccd3!important}
 .intake-edit-dialog{width:min(760px,94vw);max-height:90vh;overflow:auto;padding:0;border:1px solid #455269;border-radius:9px;background:#1b1d21;color:var(--text)}.intake-edit-dialog::backdrop{background:#05080dcc;backdrop-filter:blur(4px)}.intake-edit-dialog .cardhead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}.intake-edit-dialog .cardhead h2{margin:0;font-size:18px}.intake-edit-dialog form{padding:20px 22px}.intake-edit-dialog .personnel-fields{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}.intake-edit-dialog input{width:100%}#intakeEditFeedback{color:#e8bf7a;white-space:pre-wrap}#intakeEditResult{margin:16px 0;white-space:pre-wrap}@media(max-width:600px){.intake-edit-dialog .personnel-fields{grid-template-columns:1fr}}
 .shift-admin-dialog{width:min(650px,94vw)}.shift-day-choice{border:1px solid var(--line);border-radius:6px;margin:18px 0;padding:12px;display:flex;flex-wrap:wrap;gap:14px}.shift-day-choice label{display:flex;align-items:center;gap:6px;font-size:13px}.shift-day-choice input[type=radio]{width:auto;margin:0}.shift-admin-dialog textarea{width:100%;box-sizing:border-box}.shift-admin-dialog .field{margin-bottom:14px}.shift-close-btn{background:#9c620b;border-color:#bd7b11;color:#fff}#shiftAdminFeedback{color:#e8bf7a;white-space:pre-wrap}#shiftCloseNow{margin-top:12px}
+
+
+/* Public portal shell; administration remains behind Discord role verification. */
+.login-wrap.public-portal{width:min(1120px,calc(100% - 40px));margin:clamp(24px,8vh,80px) auto;display:flex;align-items:stretch}
+.public-portal-content{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.8fr);gap:18px;align-items:stretch}
+.public-hero,.public-login{box-sizing:border-box;border:1px solid #263b32;border-radius:16px;background:linear-gradient(145deg,rgba(18,34,27,.98),rgba(9,17,14,.98));padding:clamp(24px,4vw,48px)}
+.public-hero{display:flex;flex-direction:column;justify-content:center;min-height:360px}
+.public-hero .eyebrow,.public-login .eyebrow{color:#e8c66b;letter-spacing:.14em;font-weight:800}
+.public-hero h2{max-width:680px;margin:14px 0;font-size:clamp(30px,4vw,52px);line-height:1.08;letter-spacing:-.03em}
+.public-hero>p,.public-login>p{color:#b4c5bb;line-height:1.7}
+.public-portal-cards{display:grid;gap:10px;margin-top:24px}
+.public-portal-cards article{display:flex;gap:14px;align-items:flex-start;padding:15px 16px;border:1px solid #25372f;border-radius:10px;background:rgba(255,255,255,.025)}
+.public-portal-cards article>span{color:#e8c66b;font-size:12px;font-weight:800;letter-spacing:.1em}
+.public-portal-cards strong{display:block;color:#f0f4f1}
+.public-portal-cards p{margin:5px 0 0;color:#9eb0a5;font-size:13px;line-height:1.5}
+.public-login{display:flex;flex-direction:column;justify-content:center}
+.public-login h3{margin:10px 0;font-size:24px}
+.public-login .login-actions{margin-top:12px}
+.public-login .public-privacy{margin-top:18px;padding-top:14px;border-top:1px solid #263b32;color:#9eb0a5;font-size:12px}
+@media(max-width:760px){.login-wrap.public-portal{width:min(100% - 24px,560px);margin:18px auto}.public-portal-content{grid-template-columns:1fr}.public-hero{min-height:0;padding:24px}.public-login{padding:24px}.public-hero h2{font-size:34px}}
