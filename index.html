@@ -101,14 +101,8 @@
           <article><span>02</span><div><strong>Panel administrativo</strong><p>Los datos de personal, candidaturas, sanciones y demás gestiones permanecen reservados.</p></div></article>
         </div>
       </section>
-      <section class="public-login panel" aria-labelledby="panelLoginTitle">
-        <div class="eyebrow">Acceso administrativo</div>
-        <h3 id="panelLoginTitle">Entrar al panel policial</h3>
-        <p>Continúa con Discord. El panel comprobará que tu cuenta tenga roles autorizados de <b>UCOP, Directiva, Gobierno, Staff o Dev Discord</b>.</p>
-        <div class="login-actions"><a id="discordLoginButton" class="btn primary" href="https://ngkmylqsdeevdtrjrgfn.supabase.co/functions/v1/prime-police-panel?panel=oauth-start">Iniciar sesión con Discord</a></div>
-        <p class="public-privacy">Sin autorización, no se muestran datos ni se habilitan acciones administrativas.</p>
-        <div id="loginError" class="error" role="alert"></div>
-      </section>
+      <p class="public-privacy">La información de personal y las herramientas administrativas no están disponibles en esta página pública.</p>
+      <div class="hidden" aria-hidden="true"><a id="discordLoginButton" href="https://ngkmylqsdeevdtrjrgfn.supabase.co/functions/v1/prime-police-panel?panel=oauth-start">Acceso interno</a><div id="loginError" class="error" role="alert"></div></div>
     </div>
   </section>
 
