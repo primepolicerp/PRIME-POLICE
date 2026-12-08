@@ -90,14 +90,25 @@
     <button id="openGlobalSearch" class="workspace-search-trigger" type="button" hidden><span>⌕ Buscar personas, placas o solicitudes</span><kbd>Ctrl K</kbd></button><button id="openAdministrativeAlerts" class="btn" type="button" hidden>Alertas <span id="administrativeAlertCount">—</span></button><details id="permissionsHelp" class="permissions-help" hidden><summary><span id="workspaceAccessRole">Gestión autorizada</span><span class="permissions-help-label">Permisos ⌄</span></summary><div class="permissions-help-content"><p id="managementPolicy"></p></div></details>
   </header>
 
-  <section id="loginView" class="login-wrap">
-    <div class="panel">
-      <div class="eyebrow">Acceso restringido</div>
-      <h2>Entrar al panel policial</h2>
-      <p>Solo el personal autorizado de GUETTO POLICE puede consultar y resolver candidaturas.</p>
-      <div class="notice">Inicia sesión con tu cuenta de Discord. El acceso se concede solo a miembros del servidor con roles autorizados de <b>UCOP, Directiva, Gobierno, Staff o Dev Discord</b>.</div>
-      <div class="login-actions"><a id="discordLoginButton" class="btn primary" href="https://ngkmylqsdeevdtrjrgfn.supabase.co/functions/v1/prime-police-panel?panel=oauth-start">Entrar con Discord</a></div>
-      <div id="loginError" class="error" role="alert"></div>
+  <section id="loginView" class="login-wrap public-portal">
+    <div class="public-portal-content">
+      <section class="public-hero" aria-labelledby="publicPortalTitle">
+        <div class="eyebrow">PRIME POLICE · PORTAL PÚBLICO</div>
+        <h2 id="publicPortalTitle">Información abierta. Gestión protegida.</h2>
+        <p>Bienvenido al portal de PRIME POLICE. Puedes visitar esta página libremente; el panel interno valida el acceso antes de mostrar información o herramientas de gestión.</p>
+        <div class="public-portal-cards">
+          <article><span>01</span><div><strong>Portal público</strong><p>Consulta esta página sin iniciar sesión ni tener roles de Discord.</p></div></article>
+          <article><span>02</span><div><strong>Panel administrativo</strong><p>Los datos de personal, candidaturas, sanciones y demás gestiones permanecen reservados.</p></div></article>
+        </div>
+      </section>
+      <section class="public-login panel" aria-labelledby="panelLoginTitle">
+        <div class="eyebrow">Acceso administrativo</div>
+        <h3 id="panelLoginTitle">Entrar al panel policial</h3>
+        <p>Continúa con Discord. El panel comprobará que tu cuenta tenga roles autorizados de <b>UCOP, Directiva, Gobierno, Staff o Dev Discord</b>.</p>
+        <div class="login-actions"><a id="discordLoginButton" class="btn primary" href="https://ngkmylqsdeevdtrjrgfn.supabase.co/functions/v1/prime-police-panel?panel=oauth-start">Iniciar sesión con Discord</a></div>
+        <p class="public-privacy">Sin autorización, no se muestran datos ni se habilitan acciones administrativas.</p>
+        <div id="loginError" class="error" role="alert"></div>
+      </section>
     </div>
   </section>
 
