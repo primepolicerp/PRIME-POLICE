@@ -39,9 +39,7 @@ function clearPanelSession() {
 let activeStatus = "pending";
 let activeRankRequestStatus = "pending";
 let activeTransferStatus = "pending";
-const PUBLIC_PANEL_MODE=true;
-const PUBLIC_PANEL_TOKEN='public-panel-access';
-let token=PUBLIC_PANEL_TOKEN;
+let token = readPanelSession();
 let applications = [];
 let rankRequests = [];
 let transfers = [];
@@ -593,6 +591,9 @@ document.querySelectorAll("[data-transfer-status]").forEach(button=>button.addEv
 $("logoutButton").addEventListener("click", async () => {const button=$("logoutButton");button.disabled=true;try{await request('logout',{method:'POST'});showLogin();$("loginError").textContent="";showToast("Sesión cerrada en el servidor.");}catch(error){showToast("No se pudo confirmar el cierre en el servidor. "+error.message);}finally{button.disabled=false;}});
 $("search").addEventListener("input", () => scheduleRecordSearch("applications"));
 
+const PUBLIC_PANEL_MODE=true;
+const PUBLIC_PANEL_TOKEN='public-panel-access';
+token=PUBLIC_PANEL_TOKEN;
 const pageUrl = new URL(window.location.href);
 const oauthCodeFromUrl = pageUrl.searchParams.get("oauth_code");
 const oauthErrorFromUrl = pageUrl.searchParams.get("auth_error");
@@ -631,7 +632,7 @@ async function checkConnection() {
   }
 }
 checkConnection();
-if (oauthErrorFromUrl) {
+if (!PUBLIC_PANEL_MODE && oauthErrorFromUrl) {
   const oauthMessages = {
     oauth_not_configured: "Falta completar la configuración de inicio de sesión con Discord.",
     oauth_cancelled: "Cancelaste el inicio de sesión con Discord.",
@@ -644,7 +645,7 @@ if (oauthErrorFromUrl) {
   };
   showLogin();
   $("loginError").textContent = oauthMessages[oauthErrorFromUrl] || "No se pudo completar el inicio de sesión con Discord.";
-} else if (oauthCodeFromUrl) {
+} else if (!PUBLIC_PANEL_MODE && oauthCodeFromUrl) {
   showLogin();
   $("discordLoginButton").disabled = true;
   $("discordLoginButton").textContent = "Verificando Discord…";
