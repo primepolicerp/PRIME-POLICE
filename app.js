@@ -139,7 +139,7 @@ async function loadAccountProfile() {
   const user=result.user;if(!user?.id||!user.username)throw Error('Discord no devolvió los datos de tu cuenta.');
   const name=user.display_name||user.username,avatar=$('accountAvatar'),fallback=accountFallbackAvatar(name);
   $('accountCard').dataset.userId=user.id;$('accountName').textContent=name;
-  $('accountId').textContent='@'+user.username+' · ID '+user.id;$('accountId').title='@'+user.username+' · ID '+user.id;
+  $('accountId').textContent=PUBLIC_PANEL_MODE?'Acceso abierto · Sin inicio de sesión':'@'+user.username+' · ID '+user.id;$('accountId').title=PUBLIC_PANEL_MODE?'Acceso abierto · Sin inicio de sesión':'@'+user.username+' · ID '+user.id;
   const accessRoles=Array.isArray(user.access_roles)?user.access_roles:[];$('accountRoles').textContent=accessRoles.join(' · ')||'Gestión autorizada';$('accountRoles').title=accessRoles.join(' · ');
   avatar.alt='Avatar de @'+user.username;avatar.onerror=()=>{avatar.onerror=null;avatar.alt='';avatar.src=fallback;};avatar.src=typeof user.avatar_url==='string'&&user.avatar_url.startsWith('https://cdn.discordapp.com/')?user.avatar_url:fallback;
   canReviewNieWeb=Boolean(user.can_review_nie);
