@@ -28,3 +28,6 @@ body{background:#141518!important;color:var(--text);font-family:'Segoe UI',Arial
 .public-login .login-actions{margin-top:12px}
 .public-login .public-privacy{margin-top:18px;padding-top:14px;border-top:1px solid #263b32;color:#9eb0a5;font-size:12px}
 @media(max-width:760px){.login-wrap.public-portal{width:min(100% - 24px,560px);margin:18px auto}.public-portal-content{grid-template-columns:1fr}.public-hero{min-height:0;padding:24px}.public-login{padding:24px}.public-hero h2{font-size:34px}}
+
+.public-portal-content{grid-template-columns:minmax(0,1fr);max-width:860px;margin-inline:auto}
+.public-privacy{margin:20px 0 0;padding-top:14px;border-top:1px solid #263b32;color:#9eb0a5;font-size:12px}
