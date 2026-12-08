@@ -37,8 +37,8 @@ window.addEventListener('panel-session-ended',()=>{
  document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());closePersonnelProfile();
  $('sideNav').classList.remove('mobile-open');$('openSessionManager').hidden=true;
 });
-const originalShowApp=showApp;showApp=()=>{originalShowApp();$('openSessionManager').hidden=false;};
-if(token)$('openSessionManager').hidden=false;
+const originalShowApp=showApp;showApp=()=>{originalShowApp();$('openSessionManager').hidden=true;};
+$('openSessionManager').hidden=true;
 let rankReadCache=null;
 const rawRequest=request;
 request=async(action,options={})=>{

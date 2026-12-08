@@ -39,7 +39,9 @@ function clearPanelSession() {
 let activeStatus = "pending";
 let activeRankRequestStatus = "pending";
 let activeTransferStatus = "pending";
-let token = readPanelSession();
+const PUBLIC_PANEL_MODE=true;
+const PUBLIC_PANEL_TOKEN='public-panel-access';
+let token=PUBLIC_PANEL_TOKEN;
 let applications = [];
 let rankRequests = [];
 let transfers = [];
@@ -68,6 +70,7 @@ function showToast(message) {
   toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 4500);
 }
 function showLogin() {
+  if(PUBLIC_PANEL_MODE){token=PUBLIC_PANEL_TOKEN;$('loginError').textContent='El panel público permanece accesible.';return;}
   const hadSession=Boolean(token);
   token = "";
   canAccessCic=false;cicOnly=false;canAccessCaptureOrders=false;canReviewNieWeb=false;canAuthorizePromotions=false;canManageShiftsDirect=false;canDecideApplicationsDirect=false;restrictedToApplications=false;
@@ -85,7 +88,7 @@ function showApp() {
   $("menuToggle").hidden=false;
   $("sideNav").classList.remove("hidden");
   $("accountCard").classList.remove("hidden");
-  $("logoutButton").classList.remove("hidden");
+  $("logoutButton").classList.add("hidden");
   $("loginView").classList.add("hidden");
   $("appView").classList.remove("hidden");
 
